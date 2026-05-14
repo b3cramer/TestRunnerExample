@@ -1,0 +1,26 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Networking_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Networking",
+    visibility = ["//visibility:public"],
+)
+
+swift_library(
+    name = "NetworkingTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Networking_library"],
+)
+
+ios_unit_test(
+    name = "NetworkingTests",
+    bundle_id = "com.example.NetworkingTests",
+    minimum_os_version = "17.0",
+    deps = [":NetworkingTests_library"],
+    runner = "//:unitTestRunner",
+)
+
+

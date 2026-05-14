@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_application")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "App_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "TestRunnerExampleApp",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Features/Counter:Counter_library",
+        "//Features/Greetings:Greetings_library",
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Networking:Networking_library"
+    ]
+)
+
+ios_application(
+    name = "TestRunnerExampleApp",
+    bundle_id = "com.example.TestRunnerExample",
+    families = ["iphone"],
+    infoplists = ["Sources/Info.plist"],
+    minimum_os_version = "17.0",
+    visibility = ["//visibility:public"],
+    frameworks = ["//Libraries/DesignKit"],
+    deps = [
+        ":App_library",
+        "//Features/Counter:Counter_library",
+        "//Features/Greetings:Greetings_library",
+        "//Libraries/Networking:Networking_library"
+    ]
+)

@@ -1,0 +1,21 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_ui_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "AppUITests_library",
+    testonly = True,
+    srcs = glob(["*.swift"]),
+    module_name = "AppUITests",
+)
+
+ios_ui_test(
+    name = "AppUITests",
+    bundle_id = "com.example.AppUITests",
+    infoplists = ["Info.plist"],
+    minimum_os_version = "17.0",
+    runner = "//:parallelizedRunner",
+    test_host = "//App:TestRunnerExampleApp",
+    deps = [
+        ":AppUITests_library",
+    ]
+)

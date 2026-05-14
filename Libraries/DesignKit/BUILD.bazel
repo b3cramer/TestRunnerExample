@@ -1,0 +1,38 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_framework", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "DesignKit_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "DesignKit",
+    visibility = ["//visibility:public"],
+)
+
+ios_framework(
+    name = "DesignKit",
+    bundle_id = "com.example.DesignKit",
+    families = ["iphone"],
+    infoplists = ["Sources/Info.plist"],
+    minimum_os_version = "17.0",
+    visibility = ["//visibility:public"],
+    deps = [":DesignKit_library"],
+)
+
+swift_library(
+    name = "DesignKitTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    visibility = ["//visibility:public"],
+    deps = [":DesignKit_library"],
+)
+
+ios_unit_test(
+    name = "DesignKitTests",
+    bundle_id = "com.example.DesignKitTests",
+    minimum_os_version = "17.0",
+    visibility = ["//visibility:public"],
+    deps = [":DesignKitTests_library"],
+    runner = "//:unitTestRunner",
+)
+
+

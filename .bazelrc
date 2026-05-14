@@ -1,0 +1,6 @@
+# common --repo_env=BAZEL_ALLOW_NON_APPLICATIONS_XCODE=1
+# common --features=apple.skip_codesign_simulator_bundles
+
+build --ios_minimum_os=17.0
+build --ios_simulator_device="iPhone 17"
+build --platforms=@build_bazel_apple_support//platforms:ios_sim_arm64

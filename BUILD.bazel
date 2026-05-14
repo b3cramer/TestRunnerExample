@@ -1,0 +1,56 @@
+load("@build_bazel_rules_apple//apple/testing/default_runner:ios_xctestrun_runner.bzl", "ios_xctestrun_runner")
+
+ios_xctestrun_runner(
+    name = "unitTestRunner",
+    attachment_lifetime = "deleteOnSuccess",
+    random = True,
+    reuse_simulator = True,
+    visibility = ["//visibility:public"],
+    xcodebuild_args = [
+        "-retry-tests-on-failure",
+        "--test_env=CREATE_XCRESULT_BUNDLE=1"
+    ]
+)
+
+ios_xctestrun_runner(
+    name = "uiTestRunner",
+    attachment_lifetime = "deleteOnSuccess",
+    destination_timeout = 180,
+    random = False,
+    reuse_simulator = True,
+    visibility = ["//visibility:public"],
+    xcodebuild_args = [
+        "-retry-tests-on-failure",
+        "-test-timeouts-enabled",
+        "YES",
+        "-maximum-test-execution-time-allowance",
+        "600",
+        "--test_env=CREATE_XCRESULT_BUNDLE=1"
+    ]
+)
+
+ios_xctestrun_runner(
+    name = "parallelizedRunner",
+    attachment_lifetime = "deleteOnSuccess",
+    destination_timeout = 180,
+    random = False,
+    reuse_simulator = True,
+    visibility = ["//visibility:public"],
+    xcodebuild_args = [
+        "-retry-tests-on-failure",
+        "-test-timeouts-enabled",
+        "YES",
+        "-maximum-test-execution-time-allowance",
+        "600",
+        "--test_env=CREATE_XCRESULT_BUNDLE=1",
+        "-parallelizeTargets",
+        "-parallel-testing-enabled",
+        "YES",
+        "-parallel-testing-worker-count",
+        "3",
+        "-parallelize-tests-among-destinations",
+        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1",
+        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1_0",
+        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1_1"
+    ]
+)

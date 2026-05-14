@@ -1,0 +1,21 @@
+module(name = "testrunnerexample")
+
+bazel_dep(
+    name = "rules_swift",
+    version = "3.4.1",
+    repo_name = "build_bazel_rules_swift",
+)
+bazel_dep(
+    name = "rules_apple",
+    version = "4.3.3",
+    repo_name = "build_bazel_rules_apple",
+)
+bazel_dep(
+    name = "apple_support",
+    version = "2.0.0",
+    repo_name = "build_bazel_apple_support",
+)
+# bazel_dep(
+#     name = "rules_skylib",
+#     version = "1.7.0",
+# )

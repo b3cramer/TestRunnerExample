@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Counter_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Counter",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Networking:Networking_library"
+    ]
+)
+
+swift_library(
+    name = "CounterTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Counter_library"],
+)
+
+ios_unit_test(
+    name = "CounterTests",
+    bundle_id = "com.example.CounterTests",
+    minimum_os_version = "17.0",
+    deps = [":CounterTests_library"],
+    runner = "//:unitTestRunner",
+)
+
+
