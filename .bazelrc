@@ -1,6 +1,16 @@
 # common --repo_env=BAZEL_ALLOW_NON_APPLICATIONS_XCODE=1
 # common --features=apple.skip_codesign_simulator_bundles
 
+## Local Mac RBE test — AMD64 worker
+# Usage: bazel build --config=mac-local-rbe-arm64 //...
+common:mac-local-rbe-arm64 --remote_cache=grpc://192.168.40.23:8980
+common:mac-local-rbe-arm64 --remote_executor=grpc://192.168.40.23:8982
+common:mac-local-rbe-arm64 --remote_instance_name=main
+common:mac-local-rbe-arm64 --extra_execution_platforms=//.aspect/workflows:amd64_darwin_remote
+common:mac-local-rbe-arm64 --noremote_accept_cached
+common:mac-local-rbe-arm64 --remote_upload_local_results
+common:mac-local-rbe-arm64 --remote_timeout=120
+
 build --ios_minimum_os=17.0
 build --ios_simulator_device="iPhone 17"
 build --platforms=@build_bazel_apple_support//platforms:ios_sim_arm64

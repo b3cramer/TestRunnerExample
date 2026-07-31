@@ -1,5 +1,25 @@
 load("@build_bazel_rules_apple//apple/testing/default_runner:ios_xctestrun_runner.bzl", "ios_xctestrun_runner")
 
+[genrule(
+    name = "concurrent_test_%d" % i,
+    outs = ["out_%d.txt" % i],
+    cmd = "sleep 10 && echo done-%d > $@" % i,
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "amd64",
+    },
+) for i in range(10)]
+
+genrule(
+    name = "mac_rbe_test",
+    outs = ["mac_rbe_test.txt"],
+    cmd = "uname -a > $@",
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "amd64",
+    },
+)
+
 ios_xctestrun_runner(
     name = "unitTestRunner",
     attachment_lifetime = "deleteOnSuccess",
