@@ -1,0 +1,38 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_framework", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Analytics_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Analytics",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Logging:Logging_library",
+        "//Libraries/CoreUtils:CoreUtils_library",
+    ],
+)
+
+ios_framework(
+    name = "Analytics",
+    bundle_id = "com.example.Analytics",
+    families = ["iphone"],
+    infoplists = ["Sources/Info.plist"],
+    minimum_os_version = "17.0",
+    visibility = ["//visibility:public"],
+    deps = [":Analytics_library"],
+)
+
+swift_library(
+    name = "AnalyticsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Analytics_library"],
+)
+
+ios_unit_test(
+    name = "AnalyticsTests",
+    bundle_id = "com.example.AnalyticsTests",
+    minimum_os_version = "17.0",
+    deps = [":AnalyticsTests_library"],
+    runner = "//:unitTestRunner",
+)

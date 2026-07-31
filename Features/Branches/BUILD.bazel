@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Branches_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Branches",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Reachability:Reachability_library",
+    ],
+)
+
+swift_library(
+    name = "BranchesTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Branches_library"],
+)
+
+ios_unit_test(
+    name = "BranchesTests",
+    bundle_id = "com.example.BranchesTests",
+    minimum_os_version = "17.0",
+    deps = [":BranchesTests_library"],
+    runner = "//:unitTestRunner",
+)

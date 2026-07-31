@@ -1,0 +1,27 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Sanitization_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Sanitization",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Validation:Validation_library",
+    ],
+)
+
+swift_library(
+    name = "SanitizationTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Sanitization_library"],
+)
+
+ios_unit_test(
+    name = "SanitizationTests",
+    bundle_id = "com.example.SanitizationTests",
+    minimum_os_version = "17.0",
+    deps = [":SanitizationTests_library"],
+    runner = "//:unitTestRunner",
+)

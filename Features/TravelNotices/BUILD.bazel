@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "TravelNotices_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "TravelNotices",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/ABTesting:ABTesting_library",
+        "//Libraries/CoreUtils:CoreUtils_library",
+        "//Libraries/SessionKit:SessionKit_library",
+    ],
+)
+
+swift_library(
+    name = "TravelNoticesTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":TravelNotices_library"],
+)
+
+ios_unit_test(
+    name = "TravelNoticesTests",
+    bundle_id = "com.example.TravelNoticesTests",
+    minimum_os_version = "17.0",
+    deps = [":TravelNoticesTests_library"],
+    runner = "//:unitTestRunner",
+)

@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Certificates_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Certificates",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/AppConfig:AppConfig_library",
+        "//Libraries/Crypto:Crypto_library",
+        "//Libraries/Experimentation:Experimentation_library",
+    ],
+)
+
+swift_library(
+    name = "CertificatesTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Certificates_library"],
+)
+
+ios_unit_test(
+    name = "CertificatesTests",
+    bundle_id = "com.example.CertificatesTests",
+    minimum_os_version = "17.0",
+    deps = [":CertificatesTests_library"],
+    runner = "//:unitTestRunner",
+)

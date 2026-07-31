@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "PaymentHistory_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "PaymentHistory",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/DatabaseCore:DatabaseCore_library",
+        "//Libraries/FeatureFlags:FeatureFlags_library",
+        "//Features/Payments:Payments_library",
+    ],
+)
+
+swift_library(
+    name = "PaymentHistoryTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":PaymentHistory_library"],
+)
+
+ios_unit_test(
+    name = "PaymentHistoryTests",
+    bundle_id = "com.example.PaymentHistoryTests",
+    minimum_os_version = "17.0",
+    deps = [":PaymentHistoryTests_library"],
+    runner = "//:unitTestRunner",
+)

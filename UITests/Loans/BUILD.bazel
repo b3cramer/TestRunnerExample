@@ -1,0 +1,23 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_ui_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "LoansUITests_library",
+    testonly = True,
+    srcs = glob(["*.swift"]),
+    module_name = "LoansUITests",
+)
+
+ios_ui_test(
+    name = "LoansUITests",
+    bundle_id = "com.example.LoansUITests",
+    infoplists = ["Info.plist"],
+    minimum_os_version = "17.0",
+    runner = "//:parallelizedRunner",
+    size = "large",
+    tags = ["exclusive-if-local"],
+    test_host = "//App:TestRunnerExampleApp",
+    deps = [
+        ":LoansUITests_library",
+    ],
+)

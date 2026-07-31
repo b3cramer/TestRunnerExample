@@ -1,0 +1,27 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Crypto_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Crypto",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/CoreUtils:CoreUtils_library",
+    ],
+)
+
+swift_library(
+    name = "CryptoTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Crypto_library"],
+)
+
+ios_unit_test(
+    name = "CryptoTests",
+    bundle_id = "com.example.CryptoTests",
+    minimum_os_version = "17.0",
+    deps = [":CryptoTests_library"],
+    runner = "//:unitTestRunner",
+)

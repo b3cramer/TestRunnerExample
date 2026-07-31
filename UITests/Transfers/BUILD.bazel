@@ -1,0 +1,22 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_ui_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "TransfersUITests_library",
+    testonly = True,
+    srcs = glob(["*.swift"]),
+    module_name = "TransfersUITests",
+)
+
+ios_ui_test(
+    name = "TransfersUITests",
+    bundle_id = "com.example.TransfersUITests",
+    infoplists = ["Info.plist"],
+    minimum_os_version = "17.0",
+    runner = "//:uiTestRunner",
+    size = "large",
+    test_host = "//App:TestRunnerExampleApp",
+    deps = [
+        ":TransfersUITests_library",
+    ],
+)

@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Onboarding_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Onboarding",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Analytics:Analytics_library",
+        "//Libraries/Authentication:Authentication_library",
+        "//Libraries/FeatureFlags:FeatureFlags_library",
+    ],
+)
+
+swift_library(
+    name = "OnboardingTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Onboarding_library"],
+)
+
+ios_unit_test(
+    name = "OnboardingTests",
+    bundle_id = "com.example.OnboardingTests",
+    minimum_os_version = "17.0",
+    deps = [":OnboardingTests_library"],
+    runner = "//:unitTestRunner",
+)

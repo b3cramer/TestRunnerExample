@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "TrustedDevices_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "TrustedDevices",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/PushMessaging:PushMessaging_library",
+    ],
+)
+
+swift_library(
+    name = "TrustedDevicesTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":TrustedDevices_library"],
+)
+
+ios_unit_test(
+    name = "TrustedDevicesTests",
+    bundle_id = "com.example.TrustedDevicesTests",
+    minimum_os_version = "17.0",
+    deps = [":TrustedDevicesTests_library"],
+    runner = "//:unitTestRunner",
+)

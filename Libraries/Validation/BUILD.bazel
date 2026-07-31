@@ -1,0 +1,27 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Validation_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Validation",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/CoreUtils:CoreUtils_library",
+    ],
+)
+
+swift_library(
+    name = "ValidationTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Validation_library"],
+)
+
+ios_unit_test(
+    name = "ValidationTests",
+    bundle_id = "com.example.ValidationTests",
+    minimum_os_version = "17.0",
+    deps = [":ValidationTests_library"],
+    runner = "//:unitTestRunner",
+)

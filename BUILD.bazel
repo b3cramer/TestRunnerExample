@@ -69,8 +69,8 @@ ios_xctestrun_runner(
         "-parallel-testing-worker-count",
         "3",
         "-parallelize-tests-among-destinations",
-        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1",
-        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1_0",
-        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1_1"
+        "-destination OS=26.5,name=BAZEL_TEST_iPhone\\ 17_26.5",
+        "-destination OS=26.5,name=BAZEL_TEST_iPhone\\ 17_26.5_0",
+        "-destination OS=26.5,name=BAZEL_TEST_iPhone\\ 17_26.5_1"
     ]
 )

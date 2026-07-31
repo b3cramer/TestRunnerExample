@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "FeeWaivers_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "FeeWaivers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Authentication:Authentication_library",
+        "//Libraries/RemoteConfig:RemoteConfig_library",
+        "//Libraries/TokenStore:TokenStore_library",
+    ],
+)
+
+swift_library(
+    name = "FeeWaiversTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":FeeWaivers_library"],
+)
+
+ios_unit_test(
+    name = "FeeWaiversTests",
+    bundle_id = "com.example.FeeWaiversTests",
+    minimum_os_version = "17.0",
+    deps = [":FeeWaiversTests_library"],
+    runner = "//:unitTestRunner",
+)

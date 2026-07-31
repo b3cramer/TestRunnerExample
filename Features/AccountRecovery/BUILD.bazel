@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "AccountRecovery_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "AccountRecovery",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/GeoServices:GeoServices_library",
+    ],
+)
+
+swift_library(
+    name = "AccountRecoveryTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":AccountRecovery_library"],
+)
+
+ios_unit_test(
+    name = "AccountRecoveryTests",
+    bundle_id = "com.example.AccountRecoveryTests",
+    minimum_os_version = "17.0",
+    deps = [":AccountRecoveryTests_library"],
+    runner = "//:unitTestRunner",
+)

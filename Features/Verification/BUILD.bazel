@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Verification_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Verification",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Authentication:Authentication_library",
+        "//Libraries/ImageCache:ImageCache_library",
+    ],
+)
+
+swift_library(
+    name = "VerificationTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Verification_library"],
+)
+
+ios_unit_test(
+    name = "VerificationTests",
+    bundle_id = "com.example.VerificationTests",
+    minimum_os_version = "17.0",
+    deps = [":VerificationTests_library"],
+    runner = "//:unitTestRunner",
+)

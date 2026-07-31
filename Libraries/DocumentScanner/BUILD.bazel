@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "DocumentScanner_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "DocumentScanner",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/MediaCapture:MediaCapture_library",
+        "//Libraries/Logging:Logging_library",
+    ],
+)
+
+swift_library(
+    name = "DocumentScannerTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":DocumentScanner_library"],
+)
+
+ios_unit_test(
+    name = "DocumentScannerTests",
+    bundle_id = "com.example.DocumentScannerTests",
+    minimum_os_version = "17.0",
+    deps = [":DocumentScannerTests_library"],
+    runner = "//:unitTestRunner",
+)

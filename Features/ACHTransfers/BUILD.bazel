@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "ACHTransfers_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "ACHTransfers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/KeychainStore:KeychainStore_library",
+    ],
+)
+
+swift_library(
+    name = "ACHTransfersTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":ACHTransfers_library"],
+)
+
+ios_unit_test(
+    name = "ACHTransfersTests",
+    bundle_id = "com.example.ACHTransfersTests",
+    minimum_os_version = "17.0",
+    deps = [":ACHTransfersTests_library"],
+    runner = "//:unitTestRunner",
+)

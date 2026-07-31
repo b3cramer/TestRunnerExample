@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Transfers_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Transfers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Formatting:Formatting_library",
+        "//Libraries/Networking:Networking_library",
+        "//Features/Accounts:Accounts_library",
+    ],
+)
+
+swift_library(
+    name = "TransfersTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Transfers_library"],
+)
+
+ios_unit_test(
+    name = "TransfersTests",
+    bundle_id = "com.example.TransfersTests",
+    minimum_os_version = "17.0",
+    deps = [":TransfersTests_library"],
+    runner = "//:unitTestRunner",
+)

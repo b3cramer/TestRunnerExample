@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Experimentation_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Experimentation",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/FeatureFlags:FeatureFlags_library",
+        "//Libraries/Telemetry:Telemetry_library",
+    ],
+)
+
+swift_library(
+    name = "ExperimentationTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Experimentation_library"],
+)
+
+ios_unit_test(
+    name = "ExperimentationTests",
+    bundle_id = "com.example.ExperimentationTests",
+    minimum_os_version = "17.0",
+    deps = [":ExperimentationTests_library"],
+    runner = "//:unitTestRunner",
+)

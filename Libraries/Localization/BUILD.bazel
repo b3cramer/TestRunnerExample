@@ -1,0 +1,27 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Localization_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Localization",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/CoreUtils:CoreUtils_library",
+    ],
+)
+
+swift_library(
+    name = "LocalizationTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Localization_library"],
+)
+
+ios_unit_test(
+    name = "LocalizationTests",
+    bundle_id = "com.example.LocalizationTests",
+    minimum_os_version = "17.0",
+    deps = [":LocalizationTests_library"],
+    runner = "//:unitTestRunner",
+)

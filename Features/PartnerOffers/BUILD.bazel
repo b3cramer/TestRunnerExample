@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "PartnerOffers_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "PartnerOffers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/PDFRendering:PDFRendering_library",
+    ],
+)
+
+swift_library(
+    name = "PartnerOffersTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":PartnerOffers_library"],
+)
+
+ios_unit_test(
+    name = "PartnerOffersTests",
+    bundle_id = "com.example.PartnerOffersTests",
+    minimum_os_version = "17.0",
+    deps = [":PartnerOffersTests_library"],
+    runner = "//:unitTestRunner",
+)

@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "PointsRedemption_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "PointsRedemption",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Formatting:Formatting_library",
+        "//Libraries/MediaCapture:MediaCapture_library",
+        "//Libraries/Reachability:Reachability_library",
+    ],
+)
+
+swift_library(
+    name = "PointsRedemptionTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":PointsRedemption_library"],
+)
+
+ios_unit_test(
+    name = "PointsRedemptionTests",
+    bundle_id = "com.example.PointsRedemptionTests",
+    minimum_os_version = "17.0",
+    deps = [":PointsRedemptionTests_library"],
+    runner = "//:unitTestRunner",
+)

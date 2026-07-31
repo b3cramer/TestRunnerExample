@@ -1,0 +1,27 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "MediaCapture_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "MediaCapture",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/PermissionsKit:PermissionsKit_library",
+    ],
+)
+
+swift_library(
+    name = "MediaCaptureTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":MediaCapture_library"],
+)
+
+ios_unit_test(
+    name = "MediaCaptureTests",
+    bundle_id = "com.example.MediaCaptureTests",
+    minimum_os_version = "17.0",
+    deps = [":MediaCaptureTests_library"],
+    runner = "//:unitTestRunner",
+)

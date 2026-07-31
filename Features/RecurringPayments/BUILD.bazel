@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "RecurringPayments_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "RecurringPayments",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/BiometricAuth:BiometricAuth_library",
+        "//Libraries/DeviceInfo:DeviceInfo_library",
+        "//Libraries/Validation:Validation_library",
+    ],
+)
+
+swift_library(
+    name = "RecurringPaymentsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":RecurringPayments_library"],
+)
+
+ios_unit_test(
+    name = "RecurringPaymentsTests",
+    bundle_id = "com.example.RecurringPaymentsTests",
+    minimum_os_version = "17.0",
+    deps = [":RecurringPaymentsTests_library"],
+    runner = "//:unitTestRunner",
+)

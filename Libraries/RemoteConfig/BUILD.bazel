@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "RemoteConfig_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "RemoteConfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/AppConfig:AppConfig_library",
+        "//Libraries/Analytics:Analytics_library",
+    ],
+)
+
+swift_library(
+    name = "RemoteConfigTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":RemoteConfig_library"],
+)
+
+ios_unit_test(
+    name = "RemoteConfigTests",
+    bundle_id = "com.example.RemoteConfigTests",
+    minimum_os_version = "17.0",
+    deps = [":RemoteConfigTests_library"],
+    runner = "//:unitTestRunner",
+)

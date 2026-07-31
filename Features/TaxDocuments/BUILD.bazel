@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "TaxDocuments_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "TaxDocuments",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/BiometricAuth:BiometricAuth_library",
+        "//Libraries/Validation:Validation_library",
+    ],
+)
+
+swift_library(
+    name = "TaxDocumentsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":TaxDocuments_library"],
+)
+
+ios_unit_test(
+    name = "TaxDocumentsTests",
+    bundle_id = "com.example.TaxDocumentsTests",
+    minimum_os_version = "17.0",
+    deps = [":TaxDocumentsTests_library"],
+    runner = "//:unitTestRunner",
+)

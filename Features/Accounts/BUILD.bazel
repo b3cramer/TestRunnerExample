@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Accounts_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Accounts",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Formatting:Formatting_library",
+        "//Libraries/Networking:Networking_library",
+        "//Libraries/Persistence:Persistence_library",
+    ],
+)
+
+swift_library(
+    name = "AccountsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Accounts_library"],
+)
+
+ios_unit_test(
+    name = "AccountsTests",
+    bundle_id = "com.example.AccountsTests",
+    minimum_os_version = "17.0",
+    deps = [":AccountsTests_library"],
+    runner = "//:unitTestRunner",
+)

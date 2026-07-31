@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Feedback_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Feedback",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/BiometricAuth:BiometricAuth_library",
+        "//Libraries/Validation:Validation_library",
+    ],
+)
+
+swift_library(
+    name = "FeedbackTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Feedback_library"],
+)
+
+ios_unit_test(
+    name = "FeedbackTests",
+    bundle_id = "com.example.FeedbackTests",
+    minimum_os_version = "17.0",
+    deps = [":FeedbackTests_library"],
+    runner = "//:unitTestRunner",
+)
