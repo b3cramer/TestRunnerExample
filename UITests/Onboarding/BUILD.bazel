@@ -15,6 +15,7 @@ ios_ui_test(
     minimum_os_version = "17.0",
     runner = "//:uiTestRunner",
     size = "large",
+    tags = ["exclusive-if-local"],
     test_host = "//App:TestRunnerExampleApp",
     deps = [
         ":OnboardingUITests_library",

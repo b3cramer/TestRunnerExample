@@ -14,6 +14,8 @@ ios_ui_test(
     infoplists = ["Info.plist"],
     minimum_os_version = "17.0",
     runner = "//:parallelizedRunner",
+    size = "large",
+    tags = ["exclusive-if-local"],
     test_host = "//App:TestRunnerExampleApp",
     deps = [
         ":AppUITests_library",
