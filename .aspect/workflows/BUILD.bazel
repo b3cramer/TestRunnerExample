@@ -23,3 +23,22 @@ platform(
     },
     visibility = ["//visibility:public"],
 )
+
+# Execution platform for the separated Aspect Workflows Darwin RBE pools.
+# exec_properties carry ONLY {OSFamily: Darwin} so the action's REv2 platform
+# exactly matches the scheduler's predeclared build queue (Buildbarn routes on
+# exact platform equality; an extra "cpu" property would land the action in a
+# queue with no workers). constraint_values still pin the arm64 toolchain for
+# the Apple Silicon workers. iOS simulator tests add {pool: ios-sim} via a
+# per-target exec_properties, routing them to the sim queue instead.
+platform(
+    name = "darwin_remote",
+    constraint_values = [
+        "@platforms//os:macos",
+        "@platforms//cpu:aarch64",
+    ],
+    exec_properties = {
+        "OSFamily": "Darwin",
+    },
+    visibility = ["//visibility:public"],
+)

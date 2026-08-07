@@ -21,6 +21,7 @@ ios_unit_test(
     minimum_os_version = "17.0",
     deps = [":NetworkingTests_library"],
     runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
 )
 
 

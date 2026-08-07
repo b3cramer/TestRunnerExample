@@ -15,9 +15,9 @@ ios_ui_test(
     minimum_os_version = "17.0",
     runner = "//:parallelizedRunner",
     size = "large",
-    tags = ["exclusive-if-local"],
     test_host = "//App:TestRunnerExampleApp",
     deps = [
         ":StatementsUITests_library",
     ],
+    exec_properties = {"pool": "ios-sim"},
 )

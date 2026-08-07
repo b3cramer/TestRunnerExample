@@ -33,6 +33,7 @@ ios_unit_test(
     visibility = ["//visibility:public"],
     deps = [":DesignKitTests_library"],
     runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
 )
 
 

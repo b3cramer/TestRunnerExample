@@ -25,6 +25,10 @@ ios_unit_test(
     minimum_os_version = "17.0",
     deps = [":CounterTests_library"],
     runner = "//:unitTestRunner",
+    # Route the test-execution action to the ios-sim worker pool (native build
+    # dir); the test bundle's build actions (separate __test_bundle target) carry
+    # no pool property and stay on the default build queue (virtual FS).
+    exec_properties = {"pool": "ios-sim"},
 )
 
 
