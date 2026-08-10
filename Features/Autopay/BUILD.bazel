@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Autopay_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Autopay",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/FeatureRouter:FeatureRouter_library",
+        "//Libraries/Logging:Logging_library",
+        "//Libraries/RateLimiter:RateLimiter_library",
+    ],
+)
+
+swift_library(
+    name = "AutopayTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Autopay_library"],
+)
+
+ios_unit_test(
+    name = "AutopayTests",
+    bundle_id = "com.example.AutopayTests",
+    minimum_os_version = "17.0",
+    deps = [":AutopayTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

@@ -1,0 +1,38 @@
+platform(
+    name = "amd64_darwin_remote",
+    constraint_values = [
+        "@platforms//os:macos",
+        "@platforms//cpu:x86_64",
+    ],
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "amd64",
+    },
+    visibility = ["//visibility:public"],
+)
+
+platform(
+    name = "arm64_darwin_remote",
+    constraint_values = [
+        "@platforms//os:macos",
+        "@platforms//cpu:aarch64",
+    ],
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "arm64",
+    },
+    visibility = ["//visibility:public"],
+)
+
+# Execution platform for the separated Aspect Workflows Darwin RBE pools.
+platform(
+    name = "darwin_remote",
+    constraint_values = [
+        "@platforms//os:macos",
+        "@platforms//cpu:aarch64",
+    ],
+    exec_properties = {
+        "OSFamily": "Darwin",
+    },
+    visibility = ["//visibility:public"],
+)

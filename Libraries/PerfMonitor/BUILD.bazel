@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "PerfMonitor_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "PerfMonitor",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Telemetry:Telemetry_library",
+    ],
+)
+
+swift_library(
+    name = "PerfMonitorTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":PerfMonitor_library"],
+)
+
+ios_unit_test(
+    name = "PerfMonitorTests",
+    bundle_id = "com.example.PerfMonitorTests",
+    minimum_os_version = "17.0",
+    deps = [":PerfMonitorTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

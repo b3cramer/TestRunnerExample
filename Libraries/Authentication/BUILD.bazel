@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Authentication_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Authentication",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Crypto:Crypto_library",
+        "//Libraries/Logging:Logging_library",
+    ],
+)
+
+swift_library(
+    name = "AuthenticationTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Authentication_library"],
+)
+
+ios_unit_test(
+    name = "AuthenticationTests",
+    bundle_id = "com.example.AuthenticationTests",
+    minimum_os_version = "17.0",
+    deps = [":AuthenticationTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Insights_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Insights",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Analytics:Analytics_library",
+        "//Libraries/Formatting:Formatting_library",
+        "//Features/Activity:Activity_library",
+    ],
+)
+
+swift_library(
+    name = "InsightsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Insights_library"],
+)
+
+ios_unit_test(
+    name = "InsightsTests",
+    bundle_id = "com.example.InsightsTests",
+    minimum_os_version = "17.0",
+    deps = [":InsightsTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

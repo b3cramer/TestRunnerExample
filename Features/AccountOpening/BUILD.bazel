@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "AccountOpening_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "AccountOpening",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/DiskCache:DiskCache_library",
+    ],
+)
+
+swift_library(
+    name = "AccountOpeningTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":AccountOpening_library"],
+)
+
+ios_unit_test(
+    name = "AccountOpeningTests",
+    bundle_id = "com.example.AccountOpeningTests",
+    minimum_os_version = "17.0",
+    deps = [":AccountOpeningTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

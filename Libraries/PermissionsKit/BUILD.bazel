@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "PermissionsKit_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "PermissionsKit",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Logging:Logging_library",
+    ],
+)
+
+swift_library(
+    name = "PermissionsKitTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":PermissionsKit_library"],
+)
+
+ios_unit_test(
+    name = "PermissionsKitTests",
+    bundle_id = "com.example.PermissionsKitTests",
+    minimum_os_version = "17.0",
+    deps = [":PermissionsKitTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

@@ -1,0 +1,28 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Reachability_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Reachability",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Logging:Logging_library",
+    ],
+)
+
+swift_library(
+    name = "ReachabilityTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Reachability_library"],
+)
+
+ios_unit_test(
+    name = "ReachabilityTests",
+    bundle_id = "com.example.ReachabilityTests",
+    minimum_os_version = "17.0",
+    deps = [":ReachabilityTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

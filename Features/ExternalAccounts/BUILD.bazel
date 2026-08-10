@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "ExternalAccounts_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "ExternalAccounts",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Experimentation:Experimentation_library",
+        "//Libraries/KeychainStore:KeychainStore_library",
+    ],
+)
+
+swift_library(
+    name = "ExternalAccountsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":ExternalAccounts_library"],
+)
+
+ios_unit_test(
+    name = "ExternalAccountsTests",
+    bundle_id = "com.example.ExternalAccountsTests",
+    minimum_os_version = "17.0",
+    deps = [":ExternalAccountsTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "HomeEquity_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "HomeEquity",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/RetryPolicy:RetryPolicy_library",
+        "//Libraries/Validation:Validation_library",
+    ],
+)
+
+swift_library(
+    name = "HomeEquityTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":HomeEquity_library"],
+)
+
+ios_unit_test(
+    name = "HomeEquityTests",
+    bundle_id = "com.example.HomeEquityTests",
+    minimum_os_version = "17.0",
+    deps = [":HomeEquityTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "FraudAlerts_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "FraudAlerts",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Authentication:Authentication_library",
+        "//Features/Alerts:Alerts_library",
+    ],
+)
+
+swift_library(
+    name = "FraudAlertsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":FraudAlerts_library"],
+)
+
+ios_unit_test(
+    name = "FraudAlertsTests",
+    bundle_id = "com.example.FraudAlertsTests",
+    minimum_os_version = "17.0",
+    deps = [":FraudAlertsTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

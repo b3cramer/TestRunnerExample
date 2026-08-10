@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Settings_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Settings",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/FeatureFlags:FeatureFlags_library",
+        "//Libraries/Localization:Localization_library",
+        "//Libraries/Persistence:Persistence_library",
+    ],
+)
+
+swift_library(
+    name = "SettingsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Settings_library"],
+)
+
+ios_unit_test(
+    name = "SettingsTests",
+    bundle_id = "com.example.SettingsTests",
+    minimum_os_version = "17.0",
+    deps = [":SettingsTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

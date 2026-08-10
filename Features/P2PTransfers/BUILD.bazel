@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "P2PTransfers_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "P2PTransfers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/PDFRendering:PDFRendering_library",
+        "//Libraries/RemoteConfig:RemoteConfig_library",
+        "//Libraries/TokenStore:TokenStore_library",
+    ],
+)
+
+swift_library(
+    name = "P2PTransfersTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":P2PTransfers_library"],
+)
+
+ios_unit_test(
+    name = "P2PTransfersTests",
+    bundle_id = "com.example.P2PTransfersTests",
+    minimum_os_version = "17.0",
+    deps = [":P2PTransfersTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

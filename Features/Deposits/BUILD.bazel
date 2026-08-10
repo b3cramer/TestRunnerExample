@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Deposits_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Deposits",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/ImageCache:ImageCache_library",
+        "//Libraries/Networking:Networking_library",
+    ],
+)
+
+swift_library(
+    name = "DepositsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Deposits_library"],
+)
+
+ios_unit_test(
+    name = "DepositsTests",
+    bundle_id = "com.example.DepositsTests",
+    minimum_os_version = "17.0",
+    deps = [":DepositsTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

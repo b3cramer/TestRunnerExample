@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "CreditMonitoring_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "CreditMonitoring",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/AuditLog:AuditLog_library",
+        "//Libraries/DatabaseCore:DatabaseCore_library",
+        "//Libraries/FeatureFlags:FeatureFlags_library",
+    ],
+)
+
+swift_library(
+    name = "CreditMonitoringTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":CreditMonitoring_library"],
+)
+
+ios_unit_test(
+    name = "CreditMonitoringTests",
+    bundle_id = "com.example.CreditMonitoringTests",
+    minimum_os_version = "17.0",
+    deps = [":CreditMonitoringTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

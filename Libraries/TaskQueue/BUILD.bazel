@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "TaskQueue_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "TaskQueue",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Logging:Logging_library",
+        "//Libraries/CoreUtils:CoreUtils_library",
+    ],
+)
+
+swift_library(
+    name = "TaskQueueTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":TaskQueue_library"],
+)
+
+ios_unit_test(
+    name = "TaskQueueTests",
+    bundle_id = "com.example.TaskQueueTests",
+    minimum_os_version = "17.0",
+    deps = [":TaskQueueTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

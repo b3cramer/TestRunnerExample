@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "AccessibilityOptions_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "AccessibilityOptions",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/EventBus:EventBus_library",
+    ],
+)
+
+swift_library(
+    name = "AccessibilityOptionsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":AccessibilityOptions_library"],
+)
+
+ios_unit_test(
+    name = "AccessibilityOptionsTests",
+    bundle_id = "com.example.AccessibilityOptionsTests",
+    minimum_os_version = "17.0",
+    deps = [":AccessibilityOptionsTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

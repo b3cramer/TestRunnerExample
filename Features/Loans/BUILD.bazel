@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Loans_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Loans",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Analytics:Analytics_library",
+        "//Libraries/Formatting:Formatting_library",
+        "//Libraries/Networking:Networking_library",
+    ],
+)
+
+swift_library(
+    name = "LoansTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Loans_library"],
+)
+
+ios_unit_test(
+    name = "LoansTests",
+    bundle_id = "com.example.LoansTests",
+    minimum_os_version = "17.0",
+    deps = [":LoansTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

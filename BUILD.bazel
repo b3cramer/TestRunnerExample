@@ -1,5 +1,54 @@
 load("@build_bazel_rules_apple//apple/testing/default_runner:ios_xctestrun_runner.bzl", "ios_xctestrun_runner")
 
+[genrule(
+    name = "concurrent_test_%d" % i,
+    outs = ["out_%d.txt" % i],
+    cmd = "sleep 10 && echo done-%d > $@" % i,
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "amd64",
+    },
+) for i in range(10)]
+
+genrule(
+    name = "mac_rbe_test",
+    outs = ["mac_rbe_test.txt"],
+    cmd = "uname -a > $@",
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "amd64",
+    },
+)
+
+# NOTE (temp, uncommitted): route iOS test-EXECUTION to the native-build-dir
+# runner ({OSFamily:Darwin,cpu:arm64,sim:1}); build actions (in the __test_bundle
+# / swift_library deps) keep the default {Darwin,arm64} → virtual FS.
+
+# Temp (uncommitted): arm64 RBE execution smoke test against the EC2 Mac worker.
+# The executor identity (hostname/kernel/macOS version) proves remote execution:
+# the worker is macOS 26.5.2 (Darwin 26.x); this laptop is Darwin 25.x.
+genrule(
+    name = "mac_rbe_test_arm64",
+    outs = ["mac_rbe_test_arm64.txt"],
+    cmd = "{ echo '=== RBE executor identity ==='; hostname; uname -a; /usr/bin/sw_vers; id; echo aspect-mac-rbe-ok; } > $@",
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "arm64",
+    },
+)
+
+# Temp (uncommitted): does a pool:ios-sim-tagged action route to the native-build-dir sim runner? If it executes, the split routing works.
+genrule(
+    name = "mac_sim_route_test",
+    outs = ["mac_sim_route_test.txt"],
+    cmd = "{ echo '=== sim runner ==='; hostname; id; pwd; echo aspect-sim-route-ok; } > $@",
+    exec_properties = {
+        "OSFamily": "Darwin",
+        "cpu": "arm64",
+        "pool": "ios-sim",
+    },
+)
+
 ios_xctestrun_runner(
     name = "unitTestRunner",
     attachment_lifetime = "deleteOnSuccess",
@@ -36,21 +85,17 @@ ios_xctestrun_runner(
     random = False,
     reuse_simulator = True,
     visibility = ["//visibility:public"],
+    # Single-destination: on the Aspect Workflows RBE sim pool, each runner already
+    # runs as its own user with a private CoreSimulator device set, so cross-test
+    # parallelism comes from the pool (N runners), not from xcodebuild spreading one
+    # test across N hardcoded simulators. reuse_simulator=True lets each runner reuse
+    # its own booted sim (boot amortized) with no cross-runner contention.
     xcodebuild_args = [
         "-retry-tests-on-failure",
         "-test-timeouts-enabled",
         "YES",
         "-maximum-test-execution-time-allowance",
         "600",
-        "--test_env=CREATE_XCRESULT_BUNDLE=1",
-        "-parallelizeTargets",
-        "-parallel-testing-enabled",
-        "YES",
-        "-parallel-testing-worker-count",
-        "3",
-        "-parallelize-tests-among-destinations",
-        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1",
-        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1_0",
-        "-destination OS=26.1,name=BAZEL_TEST_iPhone\\ 17_26.1_1"
+        "--test_env=CREATE_XCRESULT_BUNDLE=1"
     ]
 )

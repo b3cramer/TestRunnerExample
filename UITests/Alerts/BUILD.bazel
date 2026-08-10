@@ -1,0 +1,23 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_ui_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "AlertsUITests_library",
+    testonly = True,
+    srcs = glob(["*.swift"]),
+    module_name = "AlertsUITests",
+)
+
+ios_ui_test(
+    name = "AlertsUITests",
+    bundle_id = "com.example.AlertsUITests",
+    infoplists = ["Info.plist"],
+    minimum_os_version = "17.0",
+    runner = "//:parallelizedRunner",
+    size = "large",
+    test_host = "//App:TestRunnerExampleApp",
+    deps = [
+        ":AlertsUITests_library",
+    ],
+    exec_properties = {"pool": "ios-sim"},
+)

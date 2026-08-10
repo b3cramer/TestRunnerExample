@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Messaging_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Messaging",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Localization:Localization_library",
+        "//Libraries/Networking:Networking_library",
+        "//Libraries/PushMessaging:PushMessaging_library",
+    ],
+)
+
+swift_library(
+    name = "MessagingTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Messaging_library"],
+)
+
+ios_unit_test(
+    name = "MessagingTests",
+    bundle_id = "com.example.MessagingTests",
+    minimum_os_version = "17.0",
+    deps = [":MessagingTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

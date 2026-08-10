@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "SavingsGoals_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "SavingsGoals",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/DatabaseCore:DatabaseCore_library",
+        "//Features/Accounts:Accounts_library",
+    ],
+)
+
+swift_library(
+    name = "SavingsGoalsTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":SavingsGoals_library"],
+)
+
+ios_unit_test(
+    name = "SavingsGoalsTests",
+    bundle_id = "com.example.SavingsGoalsTests",
+    minimum_os_version = "17.0",
+    deps = [":SavingsGoalsTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

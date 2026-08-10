@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "CreditLimit_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "CreditLimit",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Networking:Networking_library",
+        "//Libraries/Sanitization:Sanitization_library",
+    ],
+)
+
+swift_library(
+    name = "CreditLimitTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":CreditLimit_library"],
+)
+
+ios_unit_test(
+    name = "CreditLimitTests",
+    bundle_id = "com.example.CreditLimitTests",
+    minimum_os_version = "17.0",
+    deps = [":CreditLimitTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

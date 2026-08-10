@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "BalanceTransfers_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "BalanceTransfers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/KeychainStore:KeychainStore_library",
+    ],
+)
+
+swift_library(
+    name = "BalanceTransfersTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":BalanceTransfers_library"],
+)
+
+ios_unit_test(
+    name = "BalanceTransfersTests",
+    bundle_id = "com.example.BalanceTransfersTests",
+    minimum_os_version = "17.0",
+    deps = [":BalanceTransfersTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

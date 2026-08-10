@@ -1,6 +1,31 @@
 # common --repo_env=BAZEL_ALLOW_NON_APPLICATIONS_XCODE=1
 # common --features=apple.skip_codesign_simulator_bundles
 
+## Local Mac RBE test — AMD64 worker
+# Usage: bazel build --config=mac-local-rbe-arm64 //...
+common:mac-local-rbe-arm64 --remote_cache=grpc://192.168.40.23:8980
+common:mac-local-rbe-arm64 --remote_executor=grpc://192.168.40.23:8982
+common:mac-local-rbe-arm64 --remote_instance_name=main
+common:mac-local-rbe-arm64 --extra_execution_platforms=//.aspect/workflows:amd64_darwin_remote
+common:mac-local-rbe-arm64 --noremote_accept_cached
+common:mac-local-rbe-arm64 --remote_upload_local_results
+common:mac-local-rbe-arm64 --remote_timeout=120
+
+## Aspect Workflows dev deployment (awd-remote-module-dev) — separated Darwin pools.
+# Build actions route to the build pool ({OSFamily: Darwin}); iOS simulator
+# tests carry a per-target exec_properties {pool: ios-sim} and route to the sim
+# pool. The frontend's basic-auth credential is passed on the command line via
+#   --remote_header=authorization=Basic\ <token>
+# (kept out of this file). Usage:
+#   bazel test --config=awd --remote_header=authorization=... //...
+common:awd --remote_cache=grpcs://remote.aws.awd-remote-module-dev.aspect.build
+common:awd --remote_executor=grpcs://remote.aws.awd-remote-module-dev.aspect.build
+common:awd --remote_instance_name=main
+common:awd --extra_execution_platforms=//.aspect/workflows:arm64_darwin_remote
+common:awd --remote_upload_local_results
+common:awd --remote_timeout=600
+common:awd --spawn_strategy=remote,local
+
 build --ios_minimum_os=17.0
 build --ios_simulator_device="iPhone 17"
 build --platforms=@build_bazel_apple_support//platforms:ios_sim_arm64

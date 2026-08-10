@@ -1,0 +1,31 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "WireTransfers_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "WireTransfers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Experimentation:Experimentation_library",
+        "//Libraries/KeychainStore:KeychainStore_library",
+        "//Libraries/Persistence:Persistence_library",
+    ],
+)
+
+swift_library(
+    name = "WireTransfersTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":WireTransfers_library"],
+)
+
+ios_unit_test(
+    name = "WireTransfersTests",
+    bundle_id = "com.example.WireTransfersTests",
+    minimum_os_version = "17.0",
+    deps = [":WireTransfersTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

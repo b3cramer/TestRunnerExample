@@ -1,0 +1,30 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Chat_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Chat",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/DesignKit:DesignKit_library",
+        "//Libraries/Crypto:Crypto_library",
+        "//Libraries/Experimentation:Experimentation_library",
+    ],
+)
+
+swift_library(
+    name = "ChatTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Chat_library"],
+)
+
+ios_unit_test(
+    name = "ChatTests",
+    bundle_id = "com.example.ChatTests",
+    minimum_os_version = "17.0",
+    deps = [":ChatTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

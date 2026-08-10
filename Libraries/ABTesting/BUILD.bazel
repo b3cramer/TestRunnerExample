@@ -1,0 +1,29 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "ABTesting_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "ABTesting",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/FeatureFlags:FeatureFlags_library",
+        "//Libraries/Analytics:Analytics_library",
+    ],
+)
+
+swift_library(
+    name = "ABTestingTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":ABTesting_library"],
+)
+
+ios_unit_test(
+    name = "ABTestingTests",
+    bundle_id = "com.example.ABTestingTests",
+    minimum_os_version = "17.0",
+    deps = [":ABTestingTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)

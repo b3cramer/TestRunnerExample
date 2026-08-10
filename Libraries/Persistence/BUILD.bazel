@@ -1,0 +1,38 @@
+load("@build_bazel_rules_apple//apple:ios.bzl", "ios_framework", "ios_unit_test")
+load("@build_bazel_rules_swift//swift:swift.bzl", "swift_library")
+
+swift_library(
+    name = "Persistence_library",
+    srcs = glob(["Sources/**/*.swift"]),
+    module_name = "Persistence",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//Libraries/Logging:Logging_library",
+    ],
+)
+
+ios_framework(
+    name = "Persistence",
+    bundle_id = "com.example.Persistence",
+    families = ["iphone"],
+    infoplists = ["Sources/Info.plist"],
+    minimum_os_version = "17.0",
+    visibility = ["//visibility:public"],
+    deps = [":Persistence_library"],
+)
+
+swift_library(
+    name = "PersistenceTests_library",
+    srcs = glob(["Tests/**/*.swift"]),
+    testonly = True,
+    deps = [":Persistence_library"],
+)
+
+ios_unit_test(
+    name = "PersistenceTests",
+    bundle_id = "com.example.PersistenceTests",
+    minimum_os_version = "17.0",
+    deps = [":PersistenceTests_library"],
+    runner = "//:unitTestRunner",
+    exec_properties = {"pool": "ios-sim"},
+)
